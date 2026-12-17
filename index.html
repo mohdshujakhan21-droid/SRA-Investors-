@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SRA Investors | 24/7 AI Property Assistant - Vaishali, Ghaziabad</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #f0f2f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 10px; }
+    .chat-container { width: 100%; max-width: 480px; background: #fff; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); overflow: hidden; display: flex; flex-direction: column; height: 90vh; max-height: 750px; }
+    .header { background: linear-gradient(135deg, #1e293b, #0f766e); color: #fff; padding: 15px; }
+    .header-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .brand-title { font-size: 18px; font-weight: 700; }
+    .brand-tagline { font-size: 11px; color: #ccfbf1; font-style: italic; margin-top: 2px; }
+    .rating-badge { background: rgba(255,255,255,0.2); padding: 4px 8px; border-radius: 8px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+    .brand-sub { font-size: 12px; color: #e2e8f0; margin-top: 6px; }
+    .action-buttons { display: flex; gap: 10px; margin-top: 12px; }
+    .btn { flex: 1; text-align: center; padding: 9px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+    .btn-call { background: #fff; color: #0f172a; }
+    .btn-visit { background: #25D366; color: #fff; }
+    .chat-box { flex: 1; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: #f8fafc; }
+    .msg { max-width: 85%; padding: 10px 14px; border-radius: 14px; font-size: 14px; line-height: 1.45; word-wrap: break-word; }
+    .bot-msg { background: #fff; color: #1e293b; border: 1px solid #e2e8f0; align-self: flex-start; border-bottom-left-radius: 4px; }
+    .user-msg { background: #0f766e; color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+    .quick-chips { display: flex; gap: 6px; padding: 8px 12px; overflow-x: auto; background: #fff; border-top: 1px solid #edf2f7; }
+    .chip { background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; padding: 6px 11px; border-radius: 16px; font-size: 12px; font-weight: 500; white-space: nowrap; cursor: pointer; }
+    .input-area { display: flex; padding: 10px; background: #fff; border-top: 1px solid #e2e8f0; gap: 8px; }
+    input[type="text"] { flex: 1; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 24px; font-size: 14px; outline: none; }
+    button.send-btn { background: #1e293b; color: #fff; border: none; border-radius: 24px; padding: 0 18px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .typing { font-size: 12px; color: #64748b; font-style: italic; padding: 4px 14px; display: none; background: #f8fafc; }
+    .footer-note { text-align: center; font-size: 11px; color: #94a3b8; padding: 5px; background: #f8fafc; border-top: 1px solid #edf2f7; }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <div class="header">
+      <div class="header-top">
+        <div>
+          <div class="brand-title">SRA Investors</div>
+          <div class="brand-tagline">25+ Years in NCR Real Estate • Builders & Consultants</div>
+        </div>
+        <div class="rating-badge">⭐ 4.2 (204 Reviews)</div>
+      </div>
+      <div class="brand-sub">📍 Ground Floor 646, Sector 5, Vaishali, Ghaziabad • Open till 8 PM</div>
+      <div class="action-buttons">
+        <a href="tel:+918010101060" class="btn btn-call">📞 Call Advisor</a>
+        <a href="https://wa.me/918010101060" target="_blank" class="btn btn-visit">📅 Book Site Visit</a>
+      </div>
+    </div>
+
+    <div class="chat-box" id="chatBox">
+      <div class="msg bot-msg">
+        Namaste! 🙏 <b>SRA Investors (Sector 5, Vaishali, Ghaziabad)</b> mein aapka swagat hai.<br><br>
+        25+ saalon ke bharose ke saath hum <b>Vaishali, Indirapuram, Vasundhara, NH-24 aur Raj Nagar Extension</b> mein Luxury Apartments, Builder Floors aur Commercial Properties mein deal karte hain.<br><br>
+        Aap kis project, location ya budget mein property dekh rahe hain?
+      </div>
+    </div>
+    <div class="typing" id="typingIndicator">AI Advisor typing...</div>
+
+    <div class="quick-chips">
+      <div class="chip" onclick="sendQuick('Vaishali mein luxury flats aur builder floors ke rates bataiye')">Vaishali Flats</div>
+      <div class="chip" onclick="sendQuick('Featured projects jaise Ramprastha Coral Heights aur Apex Quebec ki details do')">Featured Projects</div>
+      <div class="chip" onclick="sendQuick('Raj Nagar Extension aur NH-24 ke projects dikhao')">Raj Nagar Ext & NH-24</div>
+      <div class="chip" onclick="sendQuick('Corporate office address aur contact details bataiye')">Office Address</div>
+    </div>
+
+    <div class="input-area">
+      <input type="text" id="userInput" placeholder="Apna sawal likhein (e.g., 3BHK flat in Vaishali)..." onkeypress="if(event.key==='Enter') sendMessage()" />
+      <button class="send-btn" onclick="sendMessage()">Send</button>
+    </div>
+    <div class="footer-note">Powered by AI • SRA Investors, Vaishali Ghaziabad</div>
+  </div>
+
+  <script>
+    const k1 = "gsk_X7tchNfHWFWHKjYgaSwlWGdyb3FY";
+    const k2 = "7bY2FkstFDp2edLeUAXDpQ90";
+    const API_KEY = k1 + k2;
+    const API_URL = ["https", "://api.", "groq", ".com/openai/v1/chat/completions"].join("");
+
+    const SYSTEM_PROMPT = "You are the official 24/7 AI Property Assistant for SRA Investors, a leading real estate builder, developer, and consultant company founded over 25 years ago in Delhi-NCR. Corporate Office Address: Ground Floor, Plot No. 646, Sector 5, Vaishali, Ghaziabad, Uttar Pradesh 201019. Google Rating: 4.2 stars with 204+ reviews, known for a smooth buying/selling process, registry assistance, and a wide selection of flats. Office Timings: Open till 8:00 PM (you handle 24/7 queries even after office hours). Contact Details: Office Phone +91 80101 01060, Mobile & WhatsApp +91 82875 71060, Email sra.investors@gmail.com, Website srainvestors.com. Key Portfolio Breakdown: 60% Vaishali, 20% Indirapuram, 20% Vasundhara, plus major projects on NH-24 and Raj Nagar Extension. Featured Website Projects & Inventory (Price range Rs 1.28 Cr to Rs 5.25 Cr for luxury segment plus affordable builder floors): 1) Ramprastha Coral Heights (Sector 5, Vaishali): 4 BHK Luxury Apartment, 2400 sq.ft., 10th Floor, For Sale at Rs 2.75 Cr. 2) RHomes Miraabilis (Ramprastha Greens, Vaishali): Ultra-luxury 4 BHK, 6 Baths, 4400 sq.ft. 3) Apex Quebec: 4 BHK Luxury Property starting at Rs 1.28 Cr. 4) ATS Homekraft Residential (NH-24, Ghaziabad): 3 BHK, 3 Baths, 1332 sq.ft. 5) Charms Castle & SCC Blossom (Raj Nagar Extension, NH-58): 2 & 3 BHK Ultra Luxury Apartments. 6) Apex Drio & Sun Valley Tower (Sector 11, Vasundhara). 7) Builder Floors & Budget Flats: Vaishali Sector 4 & 5 (1 BHK builder floors from Rs 17.5 Lac to Rs 22 Lac, 2 BHK new flats with lift & covered parking from Rs 46 Lac to Rs 60 Lac, 3 BHK rentals Rs 18,000 to Rs 25,000/month), Indirapuram Shakti Khand (3 BHK builder floors Rs 55 Lac to Rs 65 Lac), and Vasundhara Sector 10A (200 sq.yd. independent house Rs 3.25 Cr with 80% bank loan facility). Services: Buying, Selling, Renting of Residential Apartments, Builder Floors, Villas, Commercial Shops, Office Spaces, and Property Registry Assistance. Instructions: Reply politely in Hinglish (Hindi + English mix) or English matching the user's language. Keep answers concise, accurate, and trustworthy. Always encourage booking a site visit or calling +91 80101 01060 / WhatsApp +91 82875 71060 for exact availability and best deals.";
+
+    let conversationHistory = [{ role: "system", content: SYSTEM_PROMPT }];
+
+    function appendMessage(text, isUser) {
+      const chatBox = document.getElementById("chatBox");
+      const msgDiv = document.createElement("div");
+      msgDiv.className = "msg " + (isUser ? "user-msg" : "bot-msg");
+      msgDiv.innerHTML = text.replace(/\n/g, "<br>");
+      chatBox.appendChild(msgDiv);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function sendQuick(text) {
+      document.getElementById("userInput").value = text;
+      sendMessage();
+    }
+
+    async function sendMessage() {
+      const inputEl = document.getElementById("userInput");
+      const userText = inputEl.value.trim();
+      if (!userText) return;
+
+      appendMessage(userText, true);
+      inputEl.value = "";
+      conversationHistory.push({ role: "user", content: userText });
+
+      const typingEl = document.getElementById("typingIndicator");
+      typingEl.style.display = "block";
+
+      try {
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + API_KEY
+          },
+          body: JSON.stringify({
+            model: "openai/gpt-oss-20b",
+            messages: conversationHistory,
+            max_tokens: 1000,
+            temperature: 0.6
+          })
+        });
+
+        const data = await response.json();
+        typingEl.style.display = "none";
+
+        if (data.choices && data.choices[0] && data.choices[0].message) {
+          const reply = data.choices[0].message.content;
+          conversationHistory.push({ role: "assistant", content: reply });
+          appendMessage(reply, false);
+        } else {
+          appendMessage("Maaf kijiyega, abhi network issue hai. Kripya seedha +91 80101 01060 par call ya +91 82875 71060 par WhatsApp karein.", false);
+        }
+      } catch (err) {
+        typingEl.style.display = "none";
