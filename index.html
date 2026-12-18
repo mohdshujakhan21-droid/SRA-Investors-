@@ -3,140 +3,404 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SRA Investors | 24/7 AI Property Assistant - Vaishali, Ghaziabad</title>
+  <title>SRA Investors | AI Property Advisor</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: #f0f2f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 10px; }
-    .chat-container { width: 100%; max-width: 480px; background: #fff; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); overflow: hidden; display: flex; flex-direction: column; height: 90vh; max-height: 750px; }
-    .header { background: linear-gradient(135deg, #1e293b, #0f766e); color: #fff; padding: 15px; }
-    .header-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .brand-title { font-size: 18px; font-weight: 700; }
-    .brand-tagline { font-size: 11px; color: #ccfbf1; font-style: italic; margin-top: 2px; }
-    .rating-badge { background: rgba(255,255,255,0.2); padding: 4px 8px; border-radius: 8px; font-size: 11px; font-weight: 600; white-space: nowrap; }
-    .brand-sub { font-size: 12px; color: #e2e8f0; margin-top: 6px; }
-    .action-buttons { display: flex; gap: 10px; margin-top: 12px; }
-    .btn { flex: 1; text-align: center; padding: 9px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+    body { background: #090d16; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 10px; }
+    .chat-container { width: 100%; max-width: 500px; background: #fff; border-radius: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.45); overflow: hidden; display: flex; flex-direction: column; height: 92vh; max-height: 820px; }
+    .header { background: linear-gradient(135deg, #0b132b, #1e3a8a 55%, #b91c1c); color: #fff; padding: 14px 16px; }
+    .header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .brand-wrap { display: flex; align-items: center; gap: 10px; }
+    .logo-box { background: #dc2626; color: #fff; font-weight: 800; font-size: 11px; padding: 6px 8px; border-radius: 8px; text-align: center; line-height: 1.1; }
+    .brand-title { font-size: 17px; font-weight: 700; }
+    .brand-tagline { font-size: 11px; color: #fde047; margin-top: 2px; }
+    .rating-badge { background: rgba(255,255,255,0.16); padding: 4px 8px; border-radius: 8px; font-size: 11px; font-weight: 600; }
+    .action-buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
+    .btn { text-align: center; padding: 8px 4px; border-radius: 8px; font-size: 11.5px; font-weight: 700; text-decoration: none; border: none; cursor: pointer; }
     .btn-call { background: #fff; color: #0f172a; }
-    .btn-visit { background: #25D366; color: #fff; }
+    .btn-buy { background: #22c55e; color: #fff; }
+    .btn-sell { background: #2563eb; color: #fff; }
+    .btn-calc { background: #f59e0b; color: #0f172a; }
     .chat-box { flex: 1; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: #f8fafc; }
-    .msg { max-width: 85%; padding: 10px 14px; border-radius: 14px; font-size: 14px; line-height: 1.45; word-wrap: break-word; }
+    .msg { max-width: 88%; padding: 10px 14px; border-radius: 15px; font-size: 13.5px; line-height: 1.45; word-wrap: break-word; }
     .bot-msg { background: #fff; color: #1e293b; border: 1px solid #e2e8f0; align-self: flex-start; border-bottom-left-radius: 4px; }
-    .user-msg { background: #0f766e; color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
-    .quick-chips { display: flex; gap: 6px; padding: 8px 12px; overflow-x: auto; background: #fff; border-top: 1px solid #edf2f7; }
-    .chip { background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; padding: 6px 11px; border-radius: 16px; font-size: 12px; font-weight: 500; white-space: nowrap; cursor: pointer; }
+    .user-msg { background: #1e3a8a; color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+    .media-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .media-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+    .media-body { padding: 8px; }
+    .media-price { color: #dc2626; font-weight: 800; font-size: 12.5px; }
+    .media-title { color: #0f172a; font-weight: 700; font-size: 12px; margin-top: 2px; }
+    .media-loc { color: #64748b; font-size: 11px; margin-top: 1px; }
+    .media-btns { display: flex; gap: 4px; margin-top: 7px; }
+    .m-btn { flex: 1; text-align: center; padding: 5px 2px; border-radius: 5px; font-size: 10.5px; font-weight: 700; text-decoration: none; border: none; cursor: pointer; }
+    .mb-web { background: #0f172a; color: #fff; }
+    .mb-visit { background: #16a34a; color: #fff; }
+    .smart-summary { background: #f0fdf4; border: 1.5px solid #16a34a; border-radius: 14px; padding: 12px; align-self: flex-start; width: 94%; max-width: 400px; }
+    .smart-seller { background: #eff6ff; border-color: #2563eb; }
+    .sum-badge { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 6px; background: #16a34a; color: #fff; margin-bottom: 6px; }
+    .smart-seller .sum-badge { background: #2563eb; }
+    .sum-row { font-size: 12.5px; color: #0f172a; margin: 3px 0; }
+    .sum-actions { display: flex; gap: 6px; margin-top: 9px; }
+    .sum-btn { flex: 1; padding: 8px 6px; border: none; border-radius: 8px; font-size: 12px; font-weight: 700; color: #fff; background: #15803d; cursor: pointer; text-align: center; text-decoration: none; }
+    .smart-seller .sum-btn { background: #1d4ed8; }
+    .sum-btn-sec { background: #0f172a !important; }
+    .tool-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 12px; align-self: flex-start; width: 92%; max-width: 390px; }
+    .tool-title { font-size: 13.5px; font-weight: 700; color: #0f172a; margin-bottom: 8px; }
+    .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 8px; }
+    .tool-input { width: 100%; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 12.5px; }
+    .tool-submit { width: 100%; padding: 8px; background: #1e3a8a; color: #fff; border: none; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .sell-submit { background: #2563eb; }
+    .calc-res { margin-top: 7px; font-size: 12.5px; font-weight: 600; color: #1e3a8a; background: #eff6ff; padding: 6px 8px; border-radius: 6px; }
+    .quick-chips { display: flex; gap: 6px; padding: 8px 12px; overflow-x: auto; background: #fff; border-top: 1px solid #f1f5f9; }
+    .chip { background: #eff6ff; color: #1e3a8a; border: 1px solid #bfdbfe; padding: 5px 11px; border-radius: 18px; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer; }
     .input-area { display: flex; padding: 10px; background: #fff; border-top: 1px solid #e2e8f0; gap: 8px; }
-    input[type="text"] { flex: 1; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 24px; font-size: 14px; outline: none; }
-    button.send-btn { background: #1e293b; color: #fff; border: none; border-radius: 24px; padding: 0 18px; font-size: 14px; font-weight: 600; cursor: pointer; }
-    .typing { font-size: 12px; color: #64748b; font-style: italic; padding: 4px 14px; display: none; background: #f8fafc; }
-    .footer-note { text-align: center; font-size: 11px; color: #94a3b8; padding: 5px; background: #f8fafc; border-top: 1px solid #edf2f7; }
+    input[type="text"].chat-in { flex: 1; padding: 10px 14px; border: 1.5px solid #cbd5e1; border-radius: 24px; font-size: 13.5px; outline: none; }
+    button.send-btn { background: #1e3a8a; color: #fff; border: none; border-radius: 24px; padding: 0 18px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+    .typing { font-size: 12px; color: #475569; font-style: italic; padding: 4px 14px; display: none; background: #f8fafc; }
+    .footer-note { text-align: center; font-size: 11px; color: #64748b; padding: 5px; background: #f8fafc; border-top: 1px solid #f1f5f9; }
   </style>
 </head>
 <body>
-  <div class="chat-container">
-    <div class="header">
-      <div class="header-top">
+<div class="chat-container">
+  <div class="header">
+    <div class="header-top">
+      <div class="brand-wrap">
+        <div class="logo-box">SRA<br>INVEST</div>
         <div>
-          <div class="brand-title">SRA Investors</div>
-          <div class="brand-tagline">25+ Years in NCR Real Estate • Builders & Consultants</div>
+          <div class="brand-title">SRA Investors AI Advisor</div>
+          <div class="brand-tagline">🟢 25+ Yrs Trust • Vaishali & Ghaziabad</div>
         </div>
-        <div class="rating-badge">⭐ 4.2 (204 Reviews)</div>
       </div>
-      <div class="brand-sub">📍 Ground Floor 646, Sector 5, Vaishali, Ghaziabad • Open till 8 PM</div>
-      <div class="action-buttons">
-        <a href="tel:+918010101060" class="btn btn-call">📞 Call Advisor</a>
-        <a href="https://wa.me/918010101060" target="_blank" class="btn btn-visit">📅 Book Site Visit</a>
-      </div>
+      <div class="rating-badge">⭐ 4.2 (204+)</div>
     </div>
-
-    <div class="chat-box" id="chatBox">
-      <div class="msg bot-msg">
-        Namaste! 🙏 <b>SRA Investors (Sector 5, Vaishali, Ghaziabad)</b> mein aapka swagat hai.<br><br>
-        25+ saalon ke bharose ke saath hum <b>Vaishali, Indirapuram, Vasundhara, NH-24 aur Raj Nagar Extension</b> mein Luxury Apartments, Builder Floors aur Commercial Properties mein deal karte hain.<br><br>
-        Aap kis project, location ya budget mein property dekh rahe hain?
-      </div>
+    <div class="action-buttons">
+      <a href="tel:+918010101060" class="btn btn-call">📞 Call</a>
+      <button class="btn btn-buy" onclick="openBuyForm()">📅 Buy/Visit</button>
+      <button class="btn btn-sell" onclick="openSellForm()">🏠 Sell Prop</button>
+      <button class="btn btn-calc" onclick="openCalcTool()">🧮 EMI/Area</button>
     </div>
-    <div class="typing" id="typingIndicator">AI Advisor typing...</div>
-
-    <div class="quick-chips">
-      <div class="chip" onclick="sendQuick('Vaishali mein luxury flats aur builder floors ke rates bataiye')">Vaishali Flats</div>
-      <div class="chip" onclick="sendQuick('Featured projects jaise Ramprastha Coral Heights aur Apex Quebec ki details do')">Featured Projects</div>
-      <div class="chip" onclick="sendQuick('Raj Nagar Extension aur NH-24 ke projects dikhao')">Raj Nagar Ext & NH-24</div>
-      <div class="chip" onclick="sendQuick('Corporate office address aur contact details bataiye')">Office Address</div>
-    </div>
-
-    <div class="input-area">
-      <input type="text" id="userInput" placeholder="Apna sawal likhein (e.g., 3BHK flat in Vaishali)..." onkeypress="if(event.key==='Enter') sendMessage()" />
-      <button class="send-btn" onclick="sendMessage()">Send</button>
-    </div>
-    <div class="footer-note">Powered by AI • SRA Investors, Vaishali Ghaziabad</div>
   </div>
 
-  <script>
-    const k1 = "gsk_X7tchNfHWFWHKjYgaSwlWGdyb3FY";
-    const k2 = "7bY2FkstFDp2edLeUAXDpQ90";
-    const API_KEY = k1 + k2;
-    const API_URL = ["https", "://api.", "groq", ".com/openai/v1/chat/completions"].join("");
+  <div class="chat-box" id="chatBox">
+    <div class="msg bot-msg">
+      Hello! Welcome to <b>SRA Investors (Vaishali, Ghaziabad)</b>. How can I help you today?
+    </div>
+  </div>
 
-    const SYSTEM_PROMPT = "You are the official 24/7 AI Property Assistant for SRA Investors, a leading real estate builder, developer, and consultant company founded over 25 years ago in Delhi-NCR. Corporate Office Address: Ground Floor, Plot No. 646, Sector 5, Vaishali, Ghaziabad, Uttar Pradesh 201019. Google Rating: 4.2 stars with 204+ reviews, known for a smooth buying/selling process, registry assistance, and a wide selection of flats. Office Timings: Open till 8:00 PM (you handle 24/7 queries even after office hours). Contact Details: Office Phone +91 80101 01060, Mobile & WhatsApp +91 82875 71060, Email sra.investors@gmail.com, Website srainvestors.com. Key Portfolio Breakdown: 60% Vaishali, 20% Indirapuram, 20% Vasundhara, plus major projects on NH-24 and Raj Nagar Extension. Featured Website Projects & Inventory (Price range Rs 1.28 Cr to Rs 5.25 Cr for luxury segment plus affordable builder floors): 1) Ramprastha Coral Heights (Sector 5, Vaishali): 4 BHK Luxury Apartment, 2400 sq.ft., 10th Floor, For Sale at Rs 2.75 Cr. 2) RHomes Miraabilis (Ramprastha Greens, Vaishali): Ultra-luxury 4 BHK, 6 Baths, 4400 sq.ft. 3) Apex Quebec: 4 BHK Luxury Property starting at Rs 1.28 Cr. 4) ATS Homekraft Residential (NH-24, Ghaziabad): 3 BHK, 3 Baths, 1332 sq.ft. 5) Charms Castle & SCC Blossom (Raj Nagar Extension, NH-58): 2 & 3 BHK Ultra Luxury Apartments. 6) Apex Drio & Sun Valley Tower (Sector 11, Vasundhara). 7) Builder Floors & Budget Flats: Vaishali Sector 4 & 5 (1 BHK builder floors from Rs 17.5 Lac to Rs 22 Lac, 2 BHK new flats with lift & covered parking from Rs 46 Lac to Rs 60 Lac, 3 BHK rentals Rs 18,000 to Rs 25,000/month), Indirapuram Shakti Khand (3 BHK builder floors Rs 55 Lac to Rs 65 Lac), and Vasundhara Sector 10A (200 sq.yd. independent house Rs 3.25 Cr with 80% bank loan facility). Services: Buying, Selling, Renting of Residential Apartments, Builder Floors, Villas, Commercial Shops, Office Spaces, and Property Registry Assistance. Instructions: Reply politely in Hinglish (Hindi + English mix) or English matching the user's language. Keep answers concise, accurate, and trustworthy. Always encourage booking a site visit or calling +91 80101 01060 / WhatsApp +91 82875 71060 for exact availability and best deals.";
+  <div class="typing" id="typingIndicator">SRA AI Advisor typing...</div>
 
-    let conversationHistory = [{ role: "system", content: SYSTEM_PROMPT }];
+  <div class="quick-chips">
+    <div class="chip" onclick="sendQuick('Featured projects')">🏢 Featured Projects</div>
+    <div class="chip" onclick="sendQuick('2 BHK')">2 BHK Flats</div>
+    <div class="chip" onclick="sendQuick('3 BHK')">3 BHK Flats</div>
+    <div class="chip" onclick="openBuyForm()">📅 Book Visit</div>
+    <div class="chip" onclick="openSellForm()">🏠 Sell Property</div>
+  </div>
 
-    function appendMessage(text, isUser) {
-      const chatBox = document.getElementById("chatBox");
-      const msgDiv = document.createElement("div");
-      msgDiv.className = "msg " + (isUser ? "user-msg" : "bot-msg");
-      msgDiv.innerHTML = text.replace(/\n/g, "<br>");
-      chatBox.appendChild(msgDiv);
-      chatBox.scrollTop = chatBox.scrollHeight;
+  <div class="input-area">
+    <input type="text" id="userInput" class="chat-in" placeholder="Type your requirement or property..." onkeypress="if(event.key==='Enter') sendMessage()" />
+    <button class="send-btn" onclick="sendMessage()">Send</button>
+  </div>
+  <div class="footer-note">Powered by AI • srainvestors.com</div>
+</div>
+<script>
+  const k1 = "gsk_iuB7HZ7EApz4xJwSxIQcWGdyb3FY";
+  const k2 = "uGefgagX2voqG0f7nIENLGRg";
+  const API_KEY = k1 + k2;
+  const API_URL = ["https", "://api.", "groq", ".com/openai/v1/chat/completions"].join("");
+  const WA_BASE = ["https", "://wa.me/", "918010101060?text="].join("");
+  const SITE_URL = ["https", "://srainvestors", ".com/"].join("");
+
+  const LISTINGS = [
+    { bhk: "2bhk3bhk", loc: "rajnagar", type: "flat", name: "Charms Castle (2 & 3 BHK)", rate: "₹1.28 Cr Onwards", area: "Raj Nagar Extension, NH-58" },
+    { bhk: "3bhk", loc: "nh24", type: "flat", name: "ATS Homekraft (3 BHK)", rate: "1,332 Sq.Ft | For Sale", area: "NH-24, Ghaziabad" },
+    { bhk: "4bhk", loc: "vaishali", type: "flat", name: "RHomes Miraabilis (4 BHK)", rate: "4,400 Sq.Ft | Ultra Luxury", area: "Ramprastha Greens, Vaishali" },
+    { bhk: "2bhk3bhk", loc: "rajnagar", type: "flat", name: "SCC Blossom", rate: "GDA Approved | For Sale", area: "Raj Nagar Extension" },
+    { bhk: "2bhk3bhk", loc: "vaishali", type: "flat", name: "Apex Drio", rate: "Premium Residential", area: "Ghaziabad / NCR" }
+  ];
+
+  const SYSTEM_PROMPT = "You are SRA Investors AI Advisor for srainvestors.com (Office: Ground Floor 646, Sector 5, Vaishali, Ghaziabad, Phone: +91 80101 01060, Hours: Mon-Sun 9:00-17:30, Closed Tuesdays, 25+ years experience). Users (Buyers or Sellers) speak in a natural, random flow across messages. Extract their Role (Buyer/Seller), Name, Phone, Location, Property Type/BHK, and Budget/Demand. STRICT RULES: 1) Only recommend our verified website projects (Charms Castle Raj Nagar Ext 2 & 3 BHK, ATS Homekraft NH-24 3 BHK 1332 sqft, RHomes Miraabilis Ramprastha Greens Vaishali 4 BHK 4400 sqft, SCC Blossom Raj Nagar Ext, Apex Drio; overall price range ₹1.28 Cr to ₹5.25 Cr). Never invent fake properties or exact prices not listed. For anything else, ask them to contact SRA Investors at +91 80101 01060. 2) Keep replies short in English or Hinglish matching the user. 3) Whenever you identify a Buyer or Seller intent with at least one detail, append at the very end on the same line: [LEAD]{\"role\":\"Buyer or Seller\",\"name\":\"extracted or Not shared\",\"phone\":\"extracted or Not shared\",\"location\":\"extracted or Any\",\"property\":\"extracted or Flat\",\"budget\":\"extracted or Flexible\"}[/LEAD]";
+
+  let conversationHistory = [{ role: "system", content: SYSTEM_PROMPT }];
+
+  function appendMessage(text, isUser) {
+    const chatBox = document.getElementById("chatBox");
+    const div = document.createElement("div");
+    div.className = "msg " + (isUser ? "user-msg" : "bot-msg");
+    if (isUser) {
+      div.innerText = text;
+    } else {
+      let clean = text.split("&").join("&amp;").split("<").join("&lt;").split(">").join("&gt;").split("\n").join("<br>");
+      clean = clean.split("srainvestors.com").join('<a href="' + SITE_URL + '" target="_blank" style="color:#1e3a8a;font-weight:bold;text-decoration:underline;">srainvestors.com</a>');
+      div.innerHTML = clean;
     }
+    chatBox.appendChild(div);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
 
-    function sendQuick(text) {
-      document.getElementById("userInput").value = text;
-      sendMessage();
-    }
+  function renderSmartSummary(lead) {
+    const chatBox = document.getElementById("chatBox");
+    const isSeller = (lead.role || "").toLowerCase().includes("sell");
+    const card = document.createElement("div");
+    card.className = "smart-summary" + (isSeller ? " smart-seller" : "");
 
-    async function sendMessage() {
-      const inputEl = document.getElementById("userInput");
-      const userText = inputEl.value.trim();
-      if (!userText) return;
+    const badge = document.createElement("div");
+    badge.className = "sum-badge";
+    badge.innerText = isSeller ? "🏠 FILTERED SELLER INVENTORY" : "🎯 FILTERED BUYER REQUIREMENT";
 
-      appendMessage(userText, true);
-      inputEl.value = "";
-      conversationHistory.push({ role: "user", content: userText });
+    const rows = [
+      "• <b>Property:</b> " + (lead.property || "Flat") + " (" + (lead.location || "Vaishali / Ghaziabad") + ")",
+      "• <b>" + (isSeller ? "Demand Price" : "Budget") + ":</b> " + (lead.budget || "Flexible"),
+      "• <b>Contact:</b> " + (lead.name || "Guest") + " | " + (lead.phone || "Not shared")
+    ];
 
-      const typingEl = document.getElementById("typingIndicator");
-      typingEl.style.display = "block";
+    card.appendChild(badge);
+    rows.forEach(r => {
+      const d = document.createElement("div");
+      d.className = "sum-row";
+      d.innerHTML = r;
+      card.appendChild(d);
+    });
 
-      try {
-        const response = await fetch(API_URL, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization": "Bearer " + API_KEY
-          },
-          body: JSON.stringify({
-            model: "openai/gpt-oss-20b",
-            messages: conversationHistory,
-            max_tokens: 1000,
-            temperature: 0.6
-          })
-        });
+    const actions = document.createElement("div");
+    actions.className = "sum-actions";
 
-        const data = await response.json();
-        typingEl.style.display = "none";
+    const waBtn = document.createElement("button");
+    waBtn.className = "sum-btn";
+    waBtn.innerText = isSeller ? "📲 List with SRA Investors" : "📅 Book Visit / Connect";
+    waBtn.onclick = function() {
+      const title = isSeller ? "*NEW SELLER INVENTORY (AI FILTERED)*" : "*NEW BUYER LEAD (AI FILTERED)*";
+      const msg = "Namaste SRA Investors team, " + title + "%0A• Role: " + encodeURIComponent(lead.role || "Buyer") + "%0A• Property: " + encodeURIComponent(lead.property || "Flat") + "%0A• Location: " + encodeURIComponent(lead.location || "Any") + "%0A• Price/Budget: " + encodeURIComponent(lead.budget || "Flexible") + "%0A• Name: " + encodeURIComponent(lead.name || "Not shared") + "%0A• Phone: " + encodeURIComponent(lead.phone || "Not shared");
+      window.open(WA_BASE + msg, "_blank");
+    };
 
-        if (data.choices && data.choices[0] && data.choices[0].message) {
-          const reply = data.choices[0].message.content;
-          conversationHistory.push({ role: "assistant", content: reply });
-          appendMessage(reply, false);
-        } else {
-          appendMessage("Maaf kijiyega, abhi network issue hai. Kripya seedha +91 80101 01060 par call ya +91 82875 71060 par WhatsApp karein.", false);
+    const webBtn = document.createElement("a");
+    webBtn.className = "sum-btn sum-btn-sec";
+    webBtn.href = SITE_URL;
+    webBtn.target = "_blank";
+    webBtn.innerText = "🌐 View Site";
+
+    actions.append(waBtn, webBtn);
+    card.appendChild(actions);
+    chatBox.appendChild(card);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  function showPhotoCards(query) {
+    const raw = query.toLowerCase();
+    const q = raw.split(" ").join("");
+    const want2 = q.includes("2bhk");
+    const want3 = q.includes("3bhk");
+    const want4 = q.includes("4bhk");
+    const wantAll = raw.includes("featured") || raw.includes("project") || raw.includes("photo") || raw.includes("website") || raw.includes("dikhao") || raw.includes("flat") || raw.includes("property");
+    const locVaishali = raw.includes("vaishali") || raw.includes("ramprastha");
+    const locRaj = raw.includes("raj") || raw.includes("58");
+    const locNh24 = raw.includes("24");
+
+    if (!(want2 || want3 || want4 || wantAll || locVaishali || locRaj || locNh24)) return;
+
+    const results = LISTINGS.filter(item => {
+      if (want2 && !item.bhk.includes("2bhk")) return false;
+      if (want3 && !item.bhk.includes("3bhk")) return false;
+      if (want4 && !item.bhk.includes("4bhk")) return false;
+      if (locVaishali && item.loc !== "vaishali") return false;
+      if (locRaj && item.loc !== "rajnagar") return false;
+      if (locNh24 && item.loc !== "nh24") return false;
+      return true;
+    });
+
+    const chatBox = document.getElementById("chatBox");
+    const wrap = document.createElement("div");
+    wrap.className = "msg bot-msg";
+    wrap.style.maxWidth = "96%";
+
+    const intro = document.createElement("div");
+    intro.innerHTML = "SRA Investors verified projects and direct website details:";
+    wrap.appendChild(intro);
+
+    const grid = document.createElement("div");
+    grid.className = "media-grid";
+
+    results.forEach(m => {
+      const card = document.createElement("div");
+      card.className = "media-card";
+
+      const body = document.createElement("div");
+      body.className = "media-body";
+
+      const price = document.createElement("div");
+      price.className = "media-price";
+      price.innerText = m.rate;
+
+      const title = document.createElement("div");
+      title.className = "media-title";
+      title.innerText = m.name;
+
+      const loc = document.createElement("div");
+      loc.className = "media-loc";
+      loc.innerText = m.area;
+
+      const btns = document.createElement("div");
+      btns.className = "media-btns";
+
+      const aWeb = document.createElement("a");
+      aWeb.className = "m-btn mb-web";
+      aWeb.href = SITE_URL;
+      aWeb.target = "_blank";
+      aWeb.innerText = "🌐 Website";
+
+      const bVisit = document.createElement("button");
+      bVisit.className = "m-btn mb-visit";
+      bVisit.innerText = "📅 Visit";
+      bVisit.onclick = openBuyForm;
+
+      btns.append(aWeb, bVisit);
+      body.append(price, title, loc, btns);
+      card.appendChild(body);
+      grid.appendChild(card);
+    });
+
+    wrap.appendChild(grid);
+    chatBox.appendChild(wrap);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+  function makeInput(ph, type) {
+    const inp = document.createElement("input");
+    inp.className = "tool-input";
+    inp.placeholder = ph;
+    if (type) inp.type = type;
+    return inp;
+  }
+
+  function openBuyForm() {
+    const chatBox = document.getElementById("chatBox");
+    const card = document.createElement("div");
+    card.className = "tool-card";
+    const t = document.createElement("div");
+    t.className = "tool-title";
+    t.innerText = "📅 Buy / Book Site Visit";
+    const grid = document.createElement("div");
+    grid.className = "tool-grid";
+    const i1 = makeInput("Your Name *");
+    const i2 = makeInput("Mobile Number *");
+    const i3 = makeInput("Project / Location");
+    const i4 = makeInput("Budget (e.g. 1.5 Cr)");
+    grid.append(i1, i2, i3, i4);
+    const btn = document.createElement("button");
+    btn.className = "tool-submit";
+    btn.innerText = "Send Inquiry on WhatsApp";
+    btn.onclick = function() {
+      const msg = "Namaste SRA Investors team, *NEW BUYER LEAD*%0A• Name: " + encodeURIComponent(i1.value || "Buyer") + "%0A• Phone: " + encodeURIComponent(i2.value || "N/A") + "%0A• Requirement: " + encodeURIComponent(i3.value || "Flat") + "%0A• Budget: " + encodeURIComponent(i4.value || "Flexible");
+      window.open(WA_BASE + msg, "_blank");
+    };
+    card.append(t, grid, btn);
+    chatBox.appendChild(card);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  function openSellForm() {
+    const chatBox = document.getElementById("chatBox");
+    const card = document.createElement("div");
+    card.className = "tool-card";
+    const t = document.createElement("div");
+    t.className = "tool-title";
+    t.innerText = "🏠 Sell / List Your Property";
+    const grid = document.createElement("div");
+    grid.className = "tool-grid";
+    const i1 = makeInput("Owner Name *");
+    const i2 = makeInput("Mobile Number *");
+    const i3 = makeInput("Location & Size *");
+    const i4 = makeInput("Demand Price *");
+    grid.append(i1, i2, i3, i4);
+    const btn = document.createElement("button");
+    btn.className = "tool-submit sell-submit";
+    btn.innerText = "Submit Property to SRA Investors";
+    btn.onclick = function() {
+      const msg = "Namaste SRA Investors team, *NEW PROPERTY FOR SALE*%0A• Owner: " + encodeURIComponent(i1.value || "Seller") + "%0A• Phone: " + encodeURIComponent(i2.value || "N/A") + "%0A• Property: " + encodeURIComponent(i3.value || "N/A") + "%0A• Demand: " + encodeURIComponent(i4.value || "N/A");
+      window.open(WA_BASE + msg, "_blank");
+    };
+    card.append(t, grid, btn);
+    chatBox.appendChild(card);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  function openCalcTool() {
+    const chatBox = document.getElementById("chatBox");
+    const card = document.createElement("div");
+    card.className = "tool-card";
+    const t = document.createElement("div");
+    t.className = "tool-title";
+    t.innerText = "🧮 EMI & Area Converter";
+    const grid = document.createElement("div");
+    grid.className = "tool-grid";
+    const i1 = makeInput("Loan (Lakhs e.g. 90)", "number");
+    const i2 = makeInput("Area (Sq. Feet)", "number");
+    const res = document.createElement("div");
+    res.className = "calc-res";
+    res.innerText = "Enter Loan or Sq. Feet above...";
+    i1.oninput = function() {
+      const l = parseFloat(i1.value) || 0;
+      const emi = Math.round((l * 100000 * 0.00729 * Math.pow(1.00729, 240)) / (Math.pow(1.00729, 240) - 1));
+      res.innerText = l > 0 ? "EMI (20 Yrs @ 8.75%): ₹" + emi.toLocaleString("en-IN") + "/mo" : "Enter valid amount";
+    };
+    i2.oninput = function() {
+      const f = parseFloat(i2.value) || 0;
+      res.innerText = f > 0 ? f + " Sq.Ft = " + (f / 9).toFixed(1) + " Gaj (" + (f / 10.7639).toFixed(1) + " Sq.Mtr)" : "Enter valid area";
+    };
+    grid.append(i1, i2);
+    card.append(t, grid, res);
+    chatBox.appendChild(card);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  function sendQuick(text) {
+    document.getElementById("userInput").value = text;
+    sendMessage();
+  }
+
+  async function sendMessage() {
+    const inputEl = document.getElementById("userInput");
+    const userText = inputEl.value.trim();
+    if (!userText) return;
+    appendMessage(userText, true);
+    inputEl.value = "";
+    const low = userText.toLowerCase();
+    const isCardOnly = ["featured projects", "2 bhk", "2bhk", "3 bhk", "3bhk", "4 bhk", "4bhk"].includes(low);
+    showPhotoCards(userText);
+    if (isCardOnly) return;
+
+    conversationHistory.push({ role: "user", content: userText });
+    const typingEl = document.getElementById("typingIndicator");
+    typingEl.style.display = "block";
+    try {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + API_KEY },
+        body: JSON.stringify({ model: "openai/gpt-oss-20b", messages: conversationHistory, max_tokens: 1000, temperature: 0.3 })
+      });
+      const data = await response.json();
+      typingEl.style.display = "none";
+      if (data && data.choices && data.choices.length > 0 && data.choices[0].message) {
+        let reply = data.choices[0].message.content;
+        conversationHistory.push({ role: "assistant", content: reply });
+        let leadData = null;
+        const startTag = reply.indexOf("[LEAD]");
+        const endTag = reply.indexOf("[/LEAD]");
+        if (startTag !== -1 && endTag !== -1) {
+          const jsonStr = reply.substring(startTag + 6, endTag).split("\n").join(" ").trim();
+          try { leadData = JSON.parse(jsonStr); } catch (e) {}
+          reply = (reply.substring(0, startTag) + reply.substring(endTag + 7)).trim();
         }
-      } catch (err) {
-        typingEl.style.display = "none";
-      appendMessage("Connection error. Aap seedha SRA Investors ko +91 80101 01060 par call kar sakte hain.", false);
+        if (reply) appendMessage(reply, false);
+        if (leadData) renderSmartSummary(leadData);
+      } else {
+        appendMessage("For more details, visit srainvestors.com or contact SRA Investors at +91 80101 01060.", false);
+      }
+    } catch (err) {
+      typingEl.style.display = "none";
+      appendMessage("Please contact SRA Investors at +91 80101 01060 for direct assistance.", false);
     }
   }
-  </script>
+</script>
 </body>
 </html>
