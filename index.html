@@ -11,7 +11,9 @@
     .header { background: linear-gradient(135deg, #0b132b, #1e3a8a 55%, #b91c1c); color: #fff; padding: 14px 16px; }
     .header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .brand-wrap { display: flex; align-items: center; gap: 10px; }
-    .logo-box { background: #dc2626; color: #fff; font-weight: 800; font-size: 11px; padding: 6px 8px; border-radius: 8px; text-align: center; line-height: 1.1; }
+        .logo-box { width: 46px; height: 46px; border-radius: 10px; overflow: hidden; background: #000; border: 1.5px solid #dc2626; flex-shrink: 0; }
+    .logo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
     .brand-title { font-size: 17px; font-weight: 700; }
     .brand-tagline { font-size: 11px; color: #fde047; margin-top: 2px; }
     .rating-badge { background: rgba(255,255,255,0.16); padding: 4px 8px; border-radius: 8px; font-size: 11px; font-weight: 600; }
@@ -65,7 +67,8 @@
   <div class="header">
     <div class="header-top">
       <div class="brand-wrap">
-        <div class="logo-box">SRA<br>INVEST</div>
+                <div class="logo-box"><img src="IMG-20261218-WA0008.jpg" alt="SRA Investors"></div>
+
         <div>
           <div class="brand-title">SRA Investors AI Advisor</div>
           <div class="brand-tagline">🟢 25+ Yrs Trust • Vaishali & Ghaziabad</div>
